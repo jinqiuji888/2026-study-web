@@ -73,10 +73,10 @@ HEADER
 header {
     background: var(--grey);
     padding: 1rem 0;
-    /* header 상단에 고정 */
+    /* header 상단에 고정 */ /*导航栏固定在页面顶部,页面滚动时导航栏仍然显示*/
     position: fixed;
     width: 100%;
-    z-index: 1;  /* 중첩 속성. 값이 클수록 전면에 표시 */
+    z-index: 1;  /* 중첩 속성. 값이 클수록 전면에 표시 控制元素上下层级*/
 }
 
 .logo {
@@ -95,7 +95,7 @@ header .wrapper {
 }
 
 .btn-menu {
-    position: absolute;
+    position: absolute; /*相对于最近的定位祖先元素定位*/
     top: 12px;
     right: 12px;
     border: 1px solid rgba(255,255,255,.5);
@@ -103,19 +103,19 @@ header .wrapper {
     padding: .5rem 1rem;
 }
 
-.main-nav {
+.main-nav {/*移动端菜单隐藏和显示*/
     background: var(--grey);
     width: 0%;
     position: absolute;
     z-index: 2;
     top: 50px;
     right: 0;
-    overflow: hidden;
+    overflow: hidden;/*默认隐藏*/
     transition: .5s;
     font-family: impact, sans-serif;
 }
 
-.main-nav.open-menu {
+.main-nav.open-menu {/*添加 class → 菜单展开*/
     width: 100%;
 }
 
@@ -134,21 +134,21 @@ MAIN
 ================================================ */
 #main {
     background-color: #4db1ec;
-    background-image: url('../images/hero01.png');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
+    background-image: url('../images/hero01.png');/*背景图片*/
+    background-repeat: no-repeat;/*是否重复*/
+    background-position: center;/*图片位置*/
+    background-size: cover;/*覆盖整个区域*/
     background-blend-mode:screen;
     height: 100vh;
-    animation: bg-color 24s infinite;   /* @keyframes bg-color 설정해야 나옴. */
+    animation: bg-color 24s infinite;   /* @keyframes bg-color 설정해야 나옴.animation: 动画名称 时间 次数 */
 
     display: flex;
     align-items: center;
-    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+    clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);/*把普通矩形裁剪成斜边形状*/
 
 }
 
-@keyframes bg-color {
+@keyframes bg-color {/*@keyframes 动画名称 { 变化过程 }*/
     0% {
         background-color: var(--light-blue);
     }
@@ -204,9 +204,9 @@ ABOUT
 }
 
 #about h2 {
-    color: rgba(255, 255, 255, 0);
-    background: linear-gradient(var(--yellow), var(--orange));
-    background-clip: text;
+    color: rgba(255, 255, 255, 0);/*文字颜色透明*/
+    background: linear-gradient(var(--yellow), var(--orange));/*linear-gradient渐变背景*/
+    background-clip: text;/*把背景限制在文字范围内*/
 }
 
 #about p {
@@ -218,7 +218,7 @@ ABOUT
 CURRICULUM
 ================================================ */
 #curriculum {
-    background-image: linear-gradient(125deg, var(--light-green), var(--green));
+    background-image: linear-gradient(125deg, var(--light-green), var(--green));/*背景图片渐变*/
     padding: 7rem 0;
     clip-path: polygon(0 0, 100% 10%, 100% 90%, 0 100%);
 }
@@ -261,7 +261,7 @@ MENTORS
 
 .mentors-list {
     display: flex;
-    flex-direction: row-reverse;
+    flex-direction: row-reverse;/*普通 Flex：文字 → 图片;row-reverse：图片 → 文字*/
     align-items: flex-start;
     margin-bottom: 2rem;
 }
@@ -351,7 +351,8 @@ FOOTER
 /*
 DESKTOP SIZE
 ================================================ */
-@media (min-width: 600px) {
+@media (min-width: 600px) {/*手机端表格和电脑端表格的不同显示*/
+手机端：
     /* 일반 스타일 */
     h2 {
         font-size: 5rem;
@@ -395,7 +396,7 @@ DESKTOP SIZE
     }
 
     /* Curriculum */
-    .curriculum-table td {
+    .curriculum-table td {/*电脑端：恢复成表格横向排列*/
         display: table-cell;
     }
 
