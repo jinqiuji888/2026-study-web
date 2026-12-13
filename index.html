@@ -6,7 +6,7 @@
         <title>호일흔 - 스터디 모집</title>
 
         <!-- css -->
-         <link rel="stylesheet" href="https://unpkg.com/destyle.css@1.0.5/destyle.css">  <!--초기화-->
+         <link rel="stylesheet" href="https://unpkg.com/destyle.css@1.0.5/destyle.css">  <!--rel초기화-->
         <link rel="stylesheet" href="css/style.css">
 
         <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Do+Hyeon&family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
@@ -16,11 +16,11 @@
        <header>
             <div class="wrapper">
                 <a class="logo" href="#main">Full-stack Dev Study</a>
-                <nav>
-                    <button class="btn-menu">Menu</button>
+                <nav><!--导航菜单-->
+                    <button class="btn-menu">Menu</button> <!--交给js监听点击事件-->
                     <ul class="main-nav"">
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#curriculum">Curriculum</a></li>
+                        <li><a href="#about">About</a></li> <!--跳转到 id="about",下同-->
+                        <li><a href="#curriculum">Curriculum</a></li> <!--对应下面section区域-->
                         <li><a href="#mentors">Mentors</a></li>
                         <li><a href="#apply">Apply</a></li>
                     </ul>
@@ -125,17 +125,18 @@
         <!--apply 영역-->
         <section id="apply">
             <h2>Apply</h2>
-            <form action="#" class="apply-form">
-                <label>Name</label>
-                <input type="text" class="apply-field" placeholder="예:김지연">
+            <form action="#" class="apply-form">  <!--form表单整体,action表单提交地址-->
+                <label>Name</label>  <!--输入框名称-->
+                <input type="text" class="apply-field" placeholder="예:김지연"><!--input输入,placeholder输入提示文字-->
 
                 <label>Email</label>
                 <input type="email" class="apply-field" placeholder="예:jkl333@silla.ac.kr">
 
                 <label>참여 동기</label>
-                <textarea class="apply-field apply-textarea" placeholder="스타디에 참여하고 싶은 이유를 간단히 작성하세요"></textarea>
+                <textarea class="apply-field apply-textarea" 
+                    placeholder="스타디에 참여하고 싶은 이유를 간단히 작성하세요"></textarea> <!--多行文本-->
 
-                <input type="submit" class="apply-btn" value="지원하기">
+                <input type="submit" class="apply-btn" value="지원하기"><!--提交按钮-->
             </form>
 
             <div class="footer wrapper">
